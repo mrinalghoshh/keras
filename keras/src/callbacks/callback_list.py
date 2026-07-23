@@ -39,6 +39,14 @@ class CallbackList(Callback):
                 via `Callback.set_params`.
         """
         self.callbacks = tree.flatten(callbacks) if callbacks else []
+        for cb in self.callbacks:
+            if not hasattr(cb, "set_model"):
+                raise TypeError(
+                    f"Invalid callback found in the `callbacks` argument. "
+                    f"Expected an instance of `keras.callbacks.Callback` "
+                    f"(or an object that implements the `set_model` method). "
+                    f"Received object: {cb} of type {type(cb)}."
+                )
         self._in_begin_end_block_count = 0
         self._executor = None
         self._async_train = False
